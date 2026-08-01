@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video SOUNDER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Video remixer</p>
+        <h1>Video SOUNDER</h1>
+        <p class="hero-copy">
+          Upload a video, scan the frames and beat, search for matching music,
+          then remix and preview the result in one clean mobile-friendly studio.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <div class="mini-stat">
+          <span>Frame scan</span>
+          <strong id="frameCount">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Beat hits</span>
+          <strong id="beatCount">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Source</span>
+          <strong id="sourceLabel">None</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel uploader">
+        <div class="panel-head">
+          <h2>1. Upload video</h2>
+          <p>Files, gallery, or drag and drop.</p>
+        </div>
+
+        <label class="dropzone" id="dropzone">
+          <input id="videoInput" type="file" accept="video/*" capture="environment" />
+          <span class="drop-icon">⬆</span>
+          <strong>Drop a video here</strong>
+          <small>or tap to open your files or gallery</small>
+        </label>
+
+        <div class="file-meta">
+          <div>
+            <span class="meta-label">File</span>
+            <strong id="fileName">No video loaded</strong>
+          </div>
+          <div>
+            <span class="meta-label">Status</span>
+            <strong id="loadStatus">Waiting</strong>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="runAnalysisBtn" disabled>Run analysis</button>
+
+        <div class="timeline-card">
+          <div class="section-title">
+            <h3>Timeline</h3>
+            <span id="timelineTime">00:00 / 00:00</span>
+          </div>
+          <input id="timeline" type="range" min="0" max="1000" value="0" disabled />
+        </div>
+
+        <div class="download-grid">
+          <button class="ghost-btn" data-download="normal" disabled>Normal download</button>
+          <button class="ghost-btn" data-download="hd" disabled>HD Video Download</button>
+          <button class="ghost-btn" data-download="4k" disabled>4K Video Download</button>
+          <button class="ghost-btn" data-download="slow" disabled>Slow Motion Download</button>
+        </div>
+      </aside>
+
+      <section class="panel center-stage">
+        <div class="panel-head">
+          <h2>2. Analyze</h2>
+          <p>Frame rhythm, motion peaks, and beat map.</p>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-box">
+            <span>Scene changes</span>
+            <strong id="sceneChanges">0</strong>
+          </div>
+          <div class="analysis-box">
+            <span>Motion energy</span>
+            <strong id="motionEnergy">0%</strong>
+          </div>
+          <div class="analysis-box">
+            <span>Beat confidence</span>
+            <strong id="beatConfidence">0%</strong>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <video id="videoPreview" controls playsinline></video>
+          <div class="preview-overlay">
+            <button id="playPauseBtn" class="overlay-btn" disabled>Play</button>
+            <button id="muteBtn" class="overlay-btn" disabled>Sound off</button>
+            <button id="fullBtn" class="overlay-btn" disabled>Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="audio-strip">
+          <div class="section-title">
+            <h3>Selected sound</h3>
+            <span id="soundMeta">Nothing selected</span>
+          </div>
+          <audio id="soundPreview" controls></audio>
+        </div>
+      </section>
+
+      <aside class="panel searcher">
+        <div class="panel-head">
+          <h2>3. Search sounds</h2>
+          <p>Real service wiring ready. Demo results load instantly.</p>
+        </div>
+
+        <div class="search-row">
+          <input id="searchQuery" type="text" placeholder="Search by vibe, song, artist, or trend" />
+          <button id="searchBtn" class="primary-btn">Search</button>
+        </div>
+
+        <div class="source-tabs" role="tablist">
+          <button class="tab active" data-source="all">All</button>
+          <button class="tab" data-source="tiktok">TikTok</button>
+          <button class="tab" data-source="youtube">YouTube</button>
+          <button class="tab" data-source="google">Google</button>
+          <button class="tab" data-source="spotify">Spotify</button>
+        </div>
+
+        <div class="results" id="results"></div>
+
+        <div class="actions-card">
+          <button id="applySoundBtn" class="primary-btn" disabled>4. Apply sound</button>
+          <button id="renderBtn" class="accent-btn" disabled>Generate remix</button>
+          <p class="hint">Preview audio and export use the chosen source sound.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel footer-panel">
+      <div>
+        <h2>Export studio</h2>
+        <p>
+          The browser preview is fully wired. Real search APIs can be connected in
+          <code>script.js</code> using official service keys and endpoints.
+        </p>
+      </div>
+      <div class="export-meta">
+        <span id="exportStatus">No export yet</span>
+        <progress id="progressBar" value="0" max="100"></progress>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="renderCanvas" class="hidden"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
